@@ -1,0 +1,304 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WinBlazer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/png" href="brand/winblazer-icon.png">
+<meta name="description" content="WinBlazer cleans, tunes, monitors and repairs Windows PCs, with backups or undo for many changes. Free, with an optional Pro upgrade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800;100,500&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one narrow reading column; the hero and pricing break out wide. Ember heat comes from the logo tile. */
+:root {
+  --bg: #0D0F14; --panel: #161921; --line: #262A36; --fg: #ECEEF3; --muted: #9AA1B2;
+  --ember: #FF7A1A; --ember-2: #F0143C; --ember-ink: #FFB15A; --good: #3FCF8E; --on-ember: #FFFFFF;
+  --display: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  --wrap: 1080px;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --bg: #FBF8F5; --panel: #FFFFFF; --line: #E9E1DA; --fg: #1A1512; --muted: #6B625C;
+  --ember: #E0560A; --ember-2: #D0102F; --ember-ink: #B64300; --good: #18794E; color-scheme: light } }
+:root[data-theme="light"] {
+  --bg: #FBF8F5; --panel: #FFFFFF; --line: #E9E1DA; --fg: #1A1512; --muted: #6B625C;
+  --ember: #E0560A; --ember-2: #D0102F; --ember-ink: #B64300; --good: #18794E; color-scheme: light }
+
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--body); }
+a { color: var(--ember-ink) }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 6px }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+h1, h2, h3 { font-family: var(--display); font-stretch: 112%; line-height: 1.05; text-wrap: balance; margin: 0 }
+h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 800 }
+h3 { font-size: 1.1rem; font-weight: 700; font-stretch: 100% }
+p { margin: 0; max-width: 65ch }
+.eyebrow { font: 600 .75rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ember-ink) }
+.muted { color: var(--muted) }
+
+/* Top bar */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); font: 800 1.2rem/1 var(--display); font-stretch: 112% }
+.brand svg { width: 34px; height: 34px; flex: none }
+.top nav { display: flex; gap: 18px; flex-wrap: wrap }
+.top nav a { color: var(--muted); text-decoration: none; font-weight: 500 }
+.top nav a:hover { color: var(--fg) }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px) }
+.hero::before { content: ""; position: absolute; inset: auto -20% -60% -20%; height: 90%; background: radial-gradient(closest-side, color-mix(in srgb, var(--ember) 32%, transparent), transparent); pointer-events: none }
+.hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: center; padding-block: 40px 64px }
+.hero h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); font-weight: 800 }
+.hero h1 span { background: linear-gradient(100deg, var(--ember), var(--ember-2)); -webkit-background-clip: text; background-clip: text; color: transparent }
+.hero .lede { font-size: 1.15rem; margin-top: 18px; color: var(--muted) }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font: 600 1rem/1 var(--body); text-decoration: none; border: 1px solid var(--line); color: var(--fg); background: var(--panel); cursor: pointer }
+.btn.hot { background: linear-gradient(135deg, var(--ember), var(--ember-2)); border-color: transparent; color: var(--on-ember) }
+.btn[aria-disabled="true"] { opacity: .6; cursor: not-allowed }
+.fine { margin-top: 14px; font-size: .85rem; color: var(--muted) }
+.shot { border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--ember-2) 55%, transparent); display: block; max-width: 100%; height: auto }
+
+/* Sections */
+section { padding-block: 64px }
+.head { display: grid; gap: 12px; margin-bottom: 32px }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden }
+.feature { background: var(--panel); padding: 22px; display: grid; gap: 8px; align-content: start }
+.feature p { font-size: .95rem; color: var(--muted) }
+
+.pro-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px }
+.pro { border-top: 3px solid var(--ember); padding-top: 16px; display: grid; gap: 8px; align-content: start }
+.pro p { color: var(--muted) }
+code, .cmd { font-family: var(--mono); font-size: .82rem }
+.cmd { display: block; margin-top: 6px; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; white-space: nowrap; color: var(--fg) }
+
+/* Pricing */
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; align-items: stretch }
+.plan { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: grid; gap: 18px; align-content: start }
+.plan.featured { border-color: var(--ember); box-shadow: 0 0 0 1px var(--ember) inset }
+.price { font: 800 3rem/1 var(--display); font-stretch: 112%; font-variant-numeric: tabular-nums }
+.price small { font: 500 1rem/1 var(--body); color: var(--muted) }
+.plan ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px }
+.plan li { padding-left: 24px; position: relative }
+.plan li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 10px; height: 6px; border-left: 2px solid var(--good); border-bottom: 2px solid var(--good); transform: rotate(-45deg) }
+
+.compare-scroll { overflow-x: auto; margin-top: 28px; border: 1px solid var(--line); border-radius: 12px }
+table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: .95rem }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line) }
+th { font: 600 .75rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+td:nth-child(n+2), th:nth-child(n+2) { text-align: center; width: 110px }
+tr:last-child td { border-bottom: 0 }
+.yes { color: var(--good); font-weight: 700 } .no { color: var(--muted) }
+
+/* Honesty + FAQ */
+.straight { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px }
+.straight div { border-left: 2px solid var(--line); padding-left: 16px; display: grid; gap: 6px }
+.straight p { color: var(--muted); font-size: .95rem }
+details { border-bottom: 1px solid var(--line); padding-block: 16px }
+summary { cursor: pointer; font-weight: 600; font-size: 1.05rem }
+details p { margin-top: 10px; color: var(--muted) }
+footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var(--muted); font-size: .9rem }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between }
+footer nav { display: flex; gap: 18px; flex-wrap: wrap }
+
+@media (max-width: 820px) { .hero-grid { grid-template-columns: minmax(0, 1fr); padding-block: 24px 48px } .top nav a.opt { display: none } }
+@media (prefers-reduced-motion: no-preference) { .btn { transition: transform .15s ease } .btn.hot:hover { transform: translateY(-1px) } }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="#" aria-label="WinBlazer home">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A00"/><stop offset="1" stop-color="#F0143C"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="url(#t)"/><path d="M53 7C57 24 79 33 81 57C83 78 68 93 50 93C31 93 18 79 19 61C19 49 25 40 33 33C32 43 36 49 42 51C37 33 42 17 53 7Z" fill="#fff"/><path d="M59 36L36 67H49L43 89L67 57H53Z" fill="url(#t)"/></svg>
+        WinBlazer
+      </a>
+      <nav aria-label="Page sections">
+        <a href="#features" class="opt">Features</a>
+        <a href="#pro">Pro</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq" class="opt">FAQ</a>
+      </nav>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">For Windows 11 and 10 · Beta</p>
+        <h1 style="margin-top:14px">Take charge of your <span>Windows PC.</span></h1>
+        <p class="lede">Cleanup, tuning, monitoring and repair tools in one dashboard. Many changes are backed up first, so you can put them back.</p>
+        <div class="cta">
+          <a class="btn hot" href="https://github.com/metalmike17/WinBlazer/releases/latest">Download free</a>
+          <a class="btn" href="#pricing">See Pro · $12.99</a>
+        </div>
+        <p class="fine">Free and open source (MIT). 64-bit Windows 11, or Windows 10 version 2004 or newer.</p>
+      </div>
+      <img class="shot" src="screenshot.png" width="1084" height="681" alt="WinBlazer's dashboard showing processor, memory, disk and network activity and an optimization score">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="features">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Free forever</p>
+        <h2>Everything in the free app</h2>
+        <p class="muted">No trial timer and no ads. Safety features such as backups and undo are always free.</p>
+      </div>
+      <div class="features">
+        <div class="feature"><h3>Dashboard and monitor</h3><p>Processor, memory, disk, network and NVIDIA graphics activity, live. End a stuck program.</p></div>
+        <div class="feature"><h3>Cleanup</h3><p>Temp files, caches, browser data and the Recycle Bin. See what fills your drive. Schedule it.</p></div>
+        <div class="feature"><h3>Game Mode</h3><p>Temporary settings while you play: power plan, notifications, background apps. Restored after.</p></div>
+        <div class="feature"><h3>System Tweaks</h3><p>Turn individual Windows settings on or off, each with a risk label and a Restore button.</p></div>
+        <div class="feature"><h3>Startup Manager</h3><p>Choose what starts with Windows, with each item's measured effect on startup.</p></div>
+        <div class="feature"><h3>Disk Repair</h3><p>Runs Windows' own repair tools (SFC, DISM, CHKDSK) and shows drive health data.</p></div>
+        <div class="feature"><h3>Drivers and apps</h3><p>List and back up drivers, remove selected built-in apps, fix broken shortcuts.</p></div>
+        <div class="feature"><h3>History</h3><p>A record of everything WinBlazer has changed, and when.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pro">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">WinBlazer Pro</p>
+        <h2>Four more tools, one payment</h2>
+        <p class="muted">Pro adds tools that save you time. The free app keeps working the same with or without it.</p>
+      </div>
+      <div class="pro-list">
+        <div class="pro">
+          <h3>App Updater</h3>
+          <p>See which programs have updates and install the ones you pick, using winget, the package manager built into Windows.</p>
+          <span class="cmd">Mozilla.Firefox  120.0 → 121.0  winget</span>
+        </div>
+        <div class="pro">
+          <h3>Duplicate Finder</h3>
+          <p>Finds files with exactly the same contents (full SHA-256 check) and your largest files. Extras go to the Recycle Bin, and one copy of each file is always kept.</p>
+        </div>
+        <div class="pro">
+          <h3>Health Report</h3>
+          <p>One page covering Windows version, free space, drive health, battery wear, blue screens and crashes from the last 30 days. Save it to share with whoever helps you.</p>
+        </div>
+        <div class="pro">
+          <h3>Deep Uninstaller <span class="muted" style="font-weight:500">· coming soon</span></h3>
+          <p>Uninstall a program, then review the leftover folders and settings it left behind. Leftovers are backed up before removal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Pricing</p>
+        <h2>Pay once. No subscription.</h2>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <div><h3>Free</h3><p class="price" style="margin-top:10px">$0</p></div>
+          <ul>
+            <li>Every tool listed under Features</li>
+            <li>Backups and undo for many changes</li>
+            <li>Open source on GitHub</li>
+          </ul>
+          <a class="btn" href="https://github.com/metalmike17/WinBlazer/releases/latest">Download free</a>
+        </div>
+        <div class="plan featured">
+          <div><h3>Pro</h3><p class="price" style="margin-top:10px">$12.99 <small>one time</small></p></div>
+          <ul>
+            <li>Everything in Free</li>
+            <li>App Updater, Duplicate Finder, Health Report</li>
+            <li>Deep Uninstaller when it is released</li>
+            <li>Use on up to 3 of your own PCs</li>
+            <li>All WinBlazer 1.x updates</li>
+          </ul>
+          <a class="btn hot" id="buy" href="#pricing" aria-disabled="true">Pro sales open soon</a>
+          <p class="fine" style="margin:0">Secure checkout by Stripe, which adds any sales tax for your location. Your key appears right after payment.</p>
+        </div>
+      </div>
+      <div class="compare-scroll">
+        <table>
+          <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+          <tbody>
+            <tr><td>Cleanup, tweaks, Game Mode, startup, repair, drivers</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Backups, undo and History</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>App Updater</td><td class="no">–</td><td class="yes">✓</td></tr>
+            <tr><td>Duplicate and large file finder</td><td class="no">–</td><td class="yes">✓</td></tr>
+            <tr><td>PC Health Report</td><td class="no">–</td><td class="yes">✓</td></tr>
+            <tr><td>Deep Uninstaller (coming soon)</td><td class="no">–</td><td class="yes">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="straight">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Before you download</p>
+        <h2>What WinBlazer won't claim</h2>
+      </div>
+      <div class="straight">
+        <div><h3>No fake alarms</h3><p>It never invents "problems found" to sell you something. Scans report what they actually see.</p></div>
+        <div><h3>No speed promises</h3><p>Many tweaks make little measurable difference, and registry cleaning rarely makes a PC faster.</p></div>
+        <div><h3>Some changes are permanent</h3><p>Deleted files and cleared browser data cannot be restored by WinBlazer. Every cleanup asks first.</p></div>
+        <div><h3>Still in beta</h3><p>Tested on a small number of PCs so far. The installer is not code-signed yet, so Windows may warn you. Back up important files.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Download</p>
+        <h2>Get WinBlazer</h2>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <div><h3>WinBlazer (free)</h3><p class="muted" style="margin-top:8px">Installer or portable ZIP, from the GitHub release page. Each download lists its SHA-256 checksum.</p></div>
+          <a class="btn hot" href="https://github.com/metalmike17/WinBlazer/releases/latest">Download free</a>
+        </div>
+        <div class="plan">
+          <div><h3>WinBlazer Pro</h3><p class="muted" style="margin-top:8px">Works as the free app until you enter your key in Settings. The download link opens when Pro sales start.</p></div>
+          <a class="btn" id="pro-download" href="#download" aria-disabled="true">Pro download opens soon</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Questions</p><h2>FAQ</h2></div>
+      <details><summary>Do I need to download something different for Pro?</summary><p>Yes. Pro tools are in the WinBlazer Pro download, which works as the free app until you enter a key in Settings. The GitHub download is the free edition.</p></details>
+      <details><summary>How many PCs can I use one key on?</summary><p>Up to 3 PCs that you own. To move a key, open Settings on the old PC and choose "Remove key from this PC".</p></details>
+      <details><summary>What does the license check send?</summary><p>Your key and an anonymous name for the PC, to the WinBlazer license server, about once a week. Nothing about your files or programs is sent. Pro keeps working offline for 30 days.</p></details>
+      <details><summary>Can I get a refund?</summary><p>Yes, within 14 days of purchase. Email <a href="mailto:winblazersupport@gmail.com">winblazersupport@gmail.com</a> from the address you bought with.</p></details>
+      <details><summary>Why is the free version open source?</summary><p>So anyone can check what a program with administrator rights does on their PC. The Pro tools are sold separately to pay for development.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 WinBlazer. Free edition under the MIT License.</span>
+    <nav aria-label="Legal and support">
+      <a href="legal.html#privacy">Privacy</a>
+      <a href="legal.html#terms">Terms</a>
+      <a href="legal.html#refunds">Refunds</a>
+      <a href="mailto:winblazersupport@gmail.com">winblazersupport@gmail.com</a>
+      <a href="https://github.com/metalmike17/WinBlazer/issues/new?template=bug_report.yml">Report a bug</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Set this to the Stripe payment link (https://buy.stripe.com/...) once the account is verified. Empty keeps the button disabled.
+  const CHECKOUT_URL = "";
+  const buy = document.getElementById("buy");
+  if (CHECKOUT_URL) {
+    buy.href = CHECKOUT_URL;
+    buy.textContent = "Buy Pro · $12.99";
+    buy.removeAttribute("aria-disabled");
+  } else {
+    buy.addEventListener("click", e => e.preventDefault());
+  }
+</script>

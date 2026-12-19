@@ -1,0 +1,68 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WinBlazer Policies</title>
+<link rel="icon" type="image/png" href="brand/winblazer-icon.png">
+<meta name="description" content="WinBlazer privacy policy, terms of sale and refund policy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Public+Sans:wght@400;600&display=swap">
+<style>
+:root {
+  --bg: #0D0F14; --panel: #161921; --line: #262A36; --fg: #ECEEF3; --muted: #9AA1B2; --ember: #FF7A1A; --ember-ink: #FFB15A;
+  --display: "Archivo", "Segoe UI", system-ui, sans-serif; --body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --bg: #FBF8F5; --panel: #FFFFFF; --line: #E9E1DA; --fg: #1A1512; --muted: #6B625C; --ember: #E0560A; --ember-ink: #B64300; color-scheme: light } }
+:root[data-theme="light"] {
+  --bg: #FBF8F5; --panel: #FFFFFF; --line: #E9E1DA; --fg: #1A1512; --muted: #6B625C; --ember: #E0560A; --ember-ink: #B64300; color-scheme: light }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--body) }
+main { max-width: 760px; margin: 0 auto; padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+a { color: var(--ember-ink) }
+a:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px }
+h1, h2 { font-family: var(--display); font-stretch: 112%; font-weight: 800; line-height: 1.1; text-wrap: balance }
+h1 { font-size: clamp(2rem, 6vw, 2.8rem); margin: 24px 0 8px }
+h2 { font-size: 1.5rem; margin: 48px 0 12px; padding-top: 24px; border-top: 1px solid var(--line) }
+h3 { font-size: 1.05rem; margin: 24px 0 6px }
+p, li { max-width: 65ch }
+.muted { color: var(--muted) }
+.toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px }
+.note { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; color: var(--muted) }
+.back { color: var(--muted); text-decoration: none; font-weight: 600 }
+</style>
+<main>
+  <a class="back" href="./">← WinBlazer</a>
+  <h1>Policies</h1>
+  <p class="muted">Last updated December 19, 2026. Questions: <a href="mailto:winblazersupport@gmail.com">winblazersupport@gmail.com</a></p>
+  <nav class="toc" aria-label="Sections"><a href="#privacy">Privacy</a><a href="#terms">Terms of sale</a><a href="#refunds">Refunds</a></nav>
+
+  <h2 id="privacy">Privacy</h2>
+  <p>WinBlazer does not collect analytics, usage statistics or crash reports, and does not show ads. Settings, history and backups stay on your PC.</p>
+  <h3>What the app sends over the internet</h3>
+  <ul>
+    <li><b>WinBlazer Pro license checks.</b> When you activate Pro, and about once a week after that, the app sends your license key and an anonymous name for your PC (a short code, not your computer or user name) to the WinBlazer license server, which runs on Cloudflare.</li>
+    <li><b>Tools you start yourself.</b> The network speed test downloads test data from Cloudflare. Driver checks contact the driver maker's website, such as NVIDIA. The Pro App Updater uses winget, Windows' package manager, which contacts its package sources and the programs' publishers. Ping and DNS tests contact the addresses you test.</li>
+  </ul>
+  <h3>When you buy WinBlazer Pro</h3>
+  <p>Payment is handled by Stripe. WinBlazer never sees your card number. To issue and manage your license, we receive your email address, your order details, and your country or postal code where tax rules need it. We use this to deliver your license, answer support requests, and handle refunds and disputes. We do not sell or share it for marketing. Stripe's own handling of your information is described in <a href="https://stripe.com/privacy">Stripe's privacy policy</a>.</p>
+  <h3>This website</h3>
+  <p>This site is hosted on GitHub Pages and has no cookies or trackers of its own. GitHub may log visitors' IP addresses for security; see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>. Fonts load from Google Fonts.</p>
+  <h3>Your choices</h3>
+  <p>To have your purchase details deleted, email us from the address you bought with. We may need to keep some records for tax and accounting.</p>
+
+  <h2 id="terms">Terms of sale</h2>
+  <ul>
+    <li><b>What you buy.</b> A one-time license to use WinBlazer Pro on up to 3 Windows PCs that you own or control, for your own use. It is not a subscription. It includes updates to WinBlazer version 1.x.</li>
+    <li><b>Seller and checkout.</b> Checkout is run by Stripe. Your receipt may show that the order was sold through Link, Stripe's checkout service, which collects any sales tax for your location.</li>
+    <li><b>Free edition.</b> The free WinBlazer app is open source under the MIT License, separately from these terms.</li>
+    <li><b>Do not share keys.</b> Do not share, resell or publish your license key. A key that is shared publicly, refunded or disputed may be turned off.</li>
+    <li><b>Use at your own risk.</b> WinBlazer changes Windows settings and can permanently delete files you choose to clean. Read each confirmation and back up important files. WinBlazer is provided "as is", without warranty of any kind, to the fullest extent allowed by law. We are not liable for lost data or other damages from using it, and in any case our total liability is limited to the price you paid.</li>
+    <li><b>No speed guarantee.</b> WinBlazer does not promise that your PC will run faster.</li>
+    <li><b>Changes.</b> If these terms change, the date at the top of this page changes too. The terms in place when you bought apply to that purchase.</li>
+  </ul>
+
+  <h2 id="refunds">Refunds</h2>
+  <p>If WinBlazer Pro is not right for you, you can get a full refund within 14 days of purchase. Email <a href="mailto:winblazersupport@gmail.com">winblazersupport@gmail.com</a> from the address you bought with and include your order number or license key. No reason is needed. Your license key stops working once the refund is made.</p>
+</main>
